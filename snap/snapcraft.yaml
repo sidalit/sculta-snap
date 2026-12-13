@@ -1,0 +1,64 @@
+name: sculta
+base: core26
+version: '0.4.6'
+title: Sculta
+summary: Scriptable 3D modeling and rendering for developers and AI agents
+description: |
+  Sculta is a headless 3D modeling engine with a command-line tool and a
+  standard-input/output MCP server. Create geometry from scripts, render
+  previews, and export models to formats such as GLB, STEP and STL.
+
+  Use sculta.mcp as a stdio MCP command in a compatible client. Store
+  input and output files in visible folders in your home directory. To
+  access mounted removable storage, connect:
+
+    sudo snap connect sculta:removable-media
+license: GPL-3.0-or-later
+grade: stable
+confinement: strict
+website: https://github.com/wrong-nebula/sculta
+source-code:
+  - https://github.com/wrong-nebula/sculta
+  - https://github.com/sidalit/sculta-snap
+issues:
+  - https://github.com/wrong-nebula/sculta/issues
+  - https://github.com/sidalit/sculta-snap/issues
+contact: https://github.com/sidalit/sculta-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  sculta:
+    command: bin/sculta
+    plugs:
+      - home
+      - removable-media
+  mcp:
+    command: bin/sculta-mcp
+    plugs:
+      - home
+      - removable-media
+
+parts:
+  sculta:
+    plugin: rust
+    source: https://github.com/wrong-nebula/sculta.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: stable
+    build-packages:
+      - build-essential
+    override-build: |
+      # Older releases still call both crates and binaries Forma.
+      if [ -f crates/sculta-cli/Cargo.toml ]; then
+        upstream_name=sculta
+      else
+        upstream_name=forma
+      fi
+      cargo build --locked --release --jobs "$CRAFT_PARALLEL_BUILD_COUNT" \
+        -p "${upstream_name}-cli" -p "${upstream_name}-mcp"
+      install -Dm755 "target/release/$upstream_name" "$CRAFT_PART_INSTALL/bin/sculta"
+      install -Dm755 "target/release/${upstream_name}-mcp" "$CRAFT_PART_INSTALL/bin/sculta-mcp"
+      install -Dm644 LICENSE "$CRAFT_PART_INSTALL/usr/share/doc/sculta/LICENSE"
