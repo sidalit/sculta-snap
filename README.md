@@ -47,8 +47,8 @@ snapcraft pack
 
 ## Support
 
-- [Report a snap issue](https://github.com/sidalit/sculta-snap/issues)
-- [Report an application issue](https://github.com/wrong-nebula/sculta/issues)
+- **Installation or snap issues:** [open a packaging issue](https://github.com/sidalit/sculta-snap/issues).
+- **Application bugs:** [report them upstream](https://github.com/wrong-nebula/sculta/issues).
 
 ## License
 
