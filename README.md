@@ -52,4 +52,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging is licensed under [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/sculta-snap/blob/main/LICENSE).
