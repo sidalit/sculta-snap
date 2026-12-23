@@ -4,15 +4,28 @@ version: '0.4.6'
 title: Sculta
 summary: Scriptable 3D modeling and rendering for developers and AI agents
 description: |
-  Sculta is a headless 3D modeling engine with a command-line tool and a
-  standard-input/output MCP server. Create geometry from scripts, render
-  previews, and export models to formats such as GLB, STEP and STL.
+  Sculta is a headless 3D modeling engine for developers and AI agents. Create
+  geometry from scripts, render previews and export models to formats such as
+  GLB, STEP and STL.
 
-  Use sculta.mcp as a stdio MCP command in a compatible client. Store
-  input and output files in visible folders in your home directory. To
-  access mounted removable storage, connect:
+  **Getting started**
 
-    sudo snap connect sculta:removable-media
+  Export a model or render a preview from a script:
+
+     sculta eval --out part.stl model.sculta
+     sculta render --out preview.png model.sculta
+
+  To use Sculta from an AI agent, set sculta.mcp as a stdio MCP server command
+  in your client.
+
+  **Access**
+
+  Sculta can open files in your home directory.
+
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect sculta:removable-media
 license: GPL-3.0-or-later
 grade: stable
 confinement: strict
