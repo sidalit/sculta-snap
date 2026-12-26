@@ -1,6 +1,6 @@
 name: sculta
 base: core26
-version: '0.4.6'
+version: '0.5.1'
 title: Sculta
 summary: Scriptable 3D modeling and rendering for developers and AI agents
 description: |
